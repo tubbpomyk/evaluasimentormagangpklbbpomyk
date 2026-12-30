@@ -449,41 +449,88 @@
       padding: 20px 24px 88px;
     }
 
-    /* Info Banner Fokus Antrean */
-    .queue-banner {
-      background: linear-gradient(135deg, #ECF4F6 0%, #F8FAFC 100%);
-      border: 1px solid var(--accent-border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 16px;
+    /* Panel Pemilih Mentor Aktif (Isolasi per Nama Mentor) */
+    .mentor-selector-card {
+      background: linear-gradient(135deg, #0B2D38 0%, #0F4C5C 65%, #155E72 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 18px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--text-secondary);
+      gap: 16px;
+      box-shadow: 0 6px 18px rgba(15, 76, 92, 0.16);
     }
 
-    .queue-banner-left {
+    .mentor-selector-info {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 240px;
+      flex: 1;
     }
 
-    .queue-banner-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #FFFFFF;
+    .mentor-selector-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .queue-banner strong {
+    .mentor-selector-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .mentor-selector-desc {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .mentor-selector-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mentor-select-main {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--text-primary);
+      background: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      padding: 9px 14px;
+      min-width: 270px;
+      max-width: 340px;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .mentor-select-main:focus {
+      border-color: #38BDF8;
+    }
+
+    .btn-mentor-reset {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-mentor-reset:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
     /* Unified Metrics Bar */
@@ -588,11 +635,12 @@
     .queue-title-wrap {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
     .queue-title {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -608,20 +656,64 @@
       color: var(--pending-text);
     }
 
+    .active-mentor-chip {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .active-mentor-chip.visible {
+      display: inline-flex;
+    }
+
     .search-and-toggle {
       display: flex;
       align-items: center;
       gap: 8px;
       flex: 1;
       justify-content: flex-end;
+      min-width: 280px;
+    }
+
+    .search-combo {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      max-width: 500px;
       min-width: 240px;
+    }
+
+    .search-scope-select {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-right: none;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      padding: 0 10px;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .search-scope-select:focus {
+      border-color: var(--accent);
+      color: var(--text-primary);
     }
 
     .search-box {
       position: relative;
       flex: 1;
-      max-width: 360px;
-      min-width: 200px;
+      min-width: 170px;
     }
 
     .search-box .icon-search {
@@ -695,12 +787,19 @@
       width: 100%;
       padding-left: 34px;
       padding-right: 30px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
 
     .input:focus,
     .select:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+    }
+
+    .input[readonly] {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: not-allowed;
     }
 
     /* Filter Bar */
@@ -772,6 +871,57 @@
       cursor: pointer;
     }
 
+    /* Group Header per Nama Mentor */
+    .mentor-group-row td {
+      background: #EDF4F6 !important;
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+      padding: 9px 14px !important;
+      cursor: default !important;
+    }
+
+    .mentor-group-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mentor-group-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .mentor-group-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 1px 8px;
+      border-radius: 99px;
+    }
+
+    .mobile-group-header {
+      padding: 10px 14px;
+      background: #EDF4F6;
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
     /* Desktop Table */
     .table-wrap {
       overflow-x: auto;
@@ -806,12 +956,12 @@
       border-bottom: none;
     }
 
-    tbody tr {
+    tbody tr.data-row {
       transition: background-color 0.1s ease;
       cursor: pointer;
     }
 
-    tbody tr:hover {
+    tbody tr.data-row:hover {
       background: var(--bg-hover);
     }
 
@@ -865,7 +1015,7 @@
       align-items: center;
       gap: 5px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
@@ -1084,7 +1234,7 @@
     .state-desc {
       font-size: 13.5px;
       color: var(--text-muted);
-      max-width: 420px;
+      max-width: 440px;
       margin: 0 auto 16px;
     }
 
@@ -1298,12 +1448,29 @@
       width: 100%;
       padding: 10px 12px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .required-star {
       color: var(--danger);
       margin-left: 2px;
+    }
+
+    .mentor-lock-badge {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .mentor-lock-badge.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .mentor-helper {
@@ -1479,7 +1646,7 @@
       transform: translateY(12px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      max-width: 380px;
+      max-width: 400px;
     }
 
     .toast.show {
@@ -1531,11 +1698,6 @@
       .metric-cell:nth-child(2) {
         border-bottom: 1px solid var(--border);
       }
-
-      .queue-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
     }
 
     /* Mobile */
@@ -1551,6 +1713,21 @@
 
       .container {
         padding: 14px 14px 96px;
+      }
+
+      .mentor-selector-card {
+        padding: 16px;
+      }
+
+      .mentor-selector-controls {
+        width: 100%;
+      }
+
+      .mentor-select-main {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+        font-size: 15px;
       }
 
       .metrics-bar {
@@ -1573,10 +1750,17 @@
 
       .search-and-toggle {
         justify-content: stretch;
+        min-width: 0;
       }
 
-      .search-box {
+      .search-combo {
         max-width: none;
+        min-width: 0;
+      }
+
+      .search-scope-select {
+        max-width: 120px;
+        font-size: 12px;
       }
 
       .btn-filter-toggle {
@@ -1792,7 +1976,7 @@
             </button>
             <div class="page-heading">
               <div class="page-title">Pengisian Evaluasi Mentor</div>
-              <div class="page-sub">Daftar peserta magang yang menunggu pengisian evaluasi</div>
+              <div class="page-sub">Data peserta terpisah sesuai Nama Mentor agar tidak tercampur</div>
             </div>
           </div>
 
@@ -1813,30 +1997,40 @@
       </header>
 
       <main class="container">
-        <!-- Info Alur -->
-        <div class="queue-banner">
-          <div class="queue-banner-left">
-            <div class="queue-banner-icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        <!-- Panel Pemilih Mentor Aktif -->
+        <section class="mentor-selector-card" aria-label="Pilih Nama Mentor">
+          <div class="mentor-selector-info">
+            <div class="mentor-selector-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
               </svg>
             </div>
             <div>
-              Halaman ini hanya menampilkan peserta yang <strong>belum dievaluasi</strong>. Peserta yang telah selesai dievaluasi akan otomatis berpindah ke menu <strong>Hasil Evaluasi</strong>.
+              <div class="mentor-selector-title">Ruang Kerja Nama Mentor</div>
+              <div class="mentor-selector-desc" id="mentorSelectorDesc">
+                Pilih Nama Mentor Anda untuk menampilkan hanya peserta bimbingan Anda agar tidak tercampur dengan mentor lain.
+              </div>
             </div>
           </div>
-          <a href="hasilevaluasi.html" class="btn btn-outline btn-sm">Lihat Hasil Evaluasi &rarr;</a>
-        </div>
+
+          <div class="mentor-selector-controls">
+            <select id="activeMentorSelect" class="mentor-select-main" aria-label="Pilih Nama Mentor Anda">
+              <option value="">Semua Mentor (Dikelompokkan per Mentor)</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-mentor-reset" id="btnShowAllMentors" style="display: none;">
+              Tampilkan Semua
+            </button>
+          </div>
+        </section>
 
         <!-- Bilah Metrik Ringkas -->
         <section class="metrics-bar" aria-label="Ringkasan Evaluasi">
           <div class="metric-cell is-pending">
-            <div class="metric-label">Perlu Evaluasi</div>
+            <div class="metric-label">Menunggu Evaluasi</div>
             <div class="metric-value-row">
               <div class="metric-value mono" id="statPending">-</div>
-              <span class="metric-sub">menunggu diisi</span>
+              <span class="metric-sub" id="statPendingSub">menunggu diisi</span>
             </div>
           </div>
           <div class="metric-cell">
@@ -1850,7 +2044,7 @@
             <div class="metric-label">Total Peserta</div>
             <div class="metric-value-row">
               <div class="metric-value mono" id="statTotal">-</div>
-              <span class="metric-sub">di DB Monev</span>
+              <span class="metric-sub" id="statTotalSub">di DB Monev</span>
             </div>
           </div>
           <div class="metric-cell">
@@ -1864,25 +2058,35 @@
           </div>
         </section>
 
-        <!-- Panel Utama Antrean -->
+        <!-- Panel Utama Menunggu Evaluasi Mentor -->
         <section class="panel">
           <div class="toolbar-top">
             <div class="queue-title-wrap">
-              <span class="queue-title">Antrean Perlu Evaluasi</span>
+              <span class="queue-title">Menunggu Evaluasi Mentor</span>
               <span class="queue-pill" id="badgePending">0 peserta</span>
+              <span class="active-mentor-chip" id="activeMentorChip"></span>
             </div>
 
             <div class="search-and-toggle">
-              <div class="search-box">
-                <svg class="icon-search" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" class="input" id="searchInput" placeholder="Cari nama, NIM, kampus, mentor, NoMonev...">
-                <button type="button" class="search-clear" id="btnClearSearch" aria-label="Hapus pencarian">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
+              <div class="search-combo">
+                <select class="search-scope-select" id="searchScope" aria-label="Kategori Pencarian">
+                  <option value="all">Semua</option>
+                  <option value="peserta">Nama Peserta</option>
+                  <option value="univ_prodi">Universitas / Prodi</option>
+                  <option value="mentor">Nama Mentor</option>
+                </select>
+                <div class="search-box">
+                  <svg class="icon-search" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" class="input" id="searchInput" placeholder="Cari Nama Peserta, Universitas / Prodi, atau Nama Mentor...">
+                  <button type="button" class="search-clear" id="btnClearSearch" aria-label="Hapus pencarian">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                </div>
               </div>
+
               <button type="button" class="btn btn-secondary btn-filter-toggle" id="btnToggleFilters" aria-expanded="false">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
                 <span>Filter</span>
@@ -1902,8 +2106,8 @@
               </select>
               <select class="select" id="sortBy" aria-label="Urutkan Data">
                 <option value="default">Urutan: Default Sheet</option>
-                <option value="nama_asc">Nama (A - Z)</option>
-                <option value="nama_desc">Nama (Z - A)</option>
+                <option value="nama_asc">Nama Peserta (A - Z)</option>
+                <option value="nama_desc">Nama Peserta (Z - A)</option>
                 <option value="nomonev_asc">NoMonev (Naik)</option>
                 <option value="periode_desc">Periode (Terbaru)</option>
               </select>
@@ -1991,7 +2195,7 @@
             <div class="cell-nim mono" id="dNoMonev">-</div>
           </div>
           <span class="badge badge-pending">
-            <span class="badge-dot"></span>Perlu Evaluasi
+            <span class="badge-dot"></span>Menunggu Evaluasi
           </span>
         </div>
         <div class="profile-meta">
@@ -2024,6 +2228,7 @@
       <div class="form-group">
         <div class="field-label">
           <label for="mentorInput">Nama Mentor / Pembimbing <span class="required-star">*</span></label>
+          <span class="mentor-lock-badge" id="mentorLockBadge">Sesuai Data Mentor</span>
         </div>
         <div class="mentor-input-wrap">
           <input
@@ -2036,7 +2241,7 @@
           >
           <datalist id="mentorSuggestions"></datalist>
         </div>
-        <div class="mentor-helper">Nama mentor akan tersimpan otomatis untuk mempercepat pengisian peserta berikutnya.</div>
+        <div class="mentor-helper" id="mentorHelperText">Nama mentor otomatis mengikuti data peserta agar tidak tertukar dengan mentor lain.</div>
       </div>
 
       <!-- Template Cepat -->
@@ -2109,13 +2314,15 @@
 
       // =========================================================================
       // KONFIGURASI API GOOGLE APPS SCRIPT
-      // Ganti dengan URL Web App hasil Deploy Code.gs Anda (berakhiran /exec)
       // =========================================================================
       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxmwzvesZLciBPHXXITke5CU5da8xXbkIVYtgVEdBrAoMiLwlquLlZTAWqy4URffYtM/exec';
+      const UNASSIGNED_MENTOR_KEY = '__BELUM_ADA_MENTOR__';
 
       const state = {
         allData: [],
+        activeMentor: '', // '' = Semua Mentor (dikelompokkan), nama mentor = isolasi khusus mentor tsb, atau UNASSIGNED_MENTOR_KEY
         searchQuery: '',
+        searchScope: 'all', // 'all' | 'peserta' | 'univ_prodi' | 'mentor'
         selectedPeriode: '',
         selectedUniversitas: '',
         sortBy: 'default',
@@ -2123,7 +2330,6 @@
         drawerMode: 'single', // 'single' | 'batch'
         currentItem: null,
         initialDrawerText: '',
-        initialMentorName: '',
         lastSavedText: '',
         lastMentorName: '',
         isSaving: false
@@ -2132,6 +2338,7 @@
       try {
         state.lastSavedText = localStorage.getItem('monev_last_eval') || '';
         state.lastMentorName = localStorage.getItem('monev_last_mentor') || '';
+        state.activeMentor = localStorage.getItem('monev_active_mentor') || '';
       } catch (e) {}
 
       const el = {
@@ -2144,12 +2351,19 @@
         syncPill: document.getElementById('syncPill'),
         syncInfo: document.getElementById('syncInfo'),
         btnRefresh: document.getElementById('btnRefresh'),
+        activeMentorSelect: document.getElementById('activeMentorSelect'),
+        btnShowAllMentors: document.getElementById('btnShowAllMentors'),
+        mentorSelectorDesc: document.getElementById('mentorSelectorDesc'),
+        activeMentorChip: document.getElementById('activeMentorChip'),
         statPending: document.getElementById('statPending'),
+        statPendingSub: document.getElementById('statPendingSub'),
         statDone: document.getElementById('statDone'),
         statTotal: document.getElementById('statTotal'),
+        statTotalSub: document.getElementById('statTotalSub'),
         statPercent: document.getElementById('statPercent'),
         progressFill: document.getElementById('progressFill'),
         badgePending: document.getElementById('badgePending'),
+        searchScope: document.getElementById('searchScope'),
         searchInput: document.getElementById('searchInput'),
         btnClearSearch: document.getElementById('btnClearSearch'),
         btnToggleFilters: document.getElementById('btnToggleFilters'),
@@ -2184,6 +2398,8 @@
         dProdi: document.getElementById('dProdi'),
         dUniversitas: document.getElementById('dUniversitas'),
         mentorInput: document.getElementById('mentorInput'),
+        mentorLockBadge: document.getElementById('mentorLockBadge'),
+        mentorHelperText: document.getElementById('mentorHelperText'),
         mentorSuggestions: document.getElementById('mentorSuggestions'),
         templateGrid: document.getElementById('templateGrid'),
         quickChips: document.getElementById('quickChips'),
@@ -2208,6 +2424,10 @@
           .replace(/'/g, '&#39;');
       }
 
+      function normText(str) {
+        return String(str || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      }
+
       function isApiConfigured() {
         return GAS_API_URL && GAS_API_URL.indexOf('http') === 0 && GAS_API_URL.indexOf('PASTE_URL') === -1;
       }
@@ -2228,7 +2448,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           el.toast.classList.remove('show');
-        }, 3400);
+        }, 3600);
       }
 
       function showDrawerError(msg) {
@@ -2253,6 +2473,19 @@
           if (mentorName) localStorage.setItem('monev_last_mentor', mentorName);
           if (evalText) localStorage.setItem('monev_last_eval', evalText);
         } catch (e) {}
+      }
+
+      function setActiveMentor(mentorValue) {
+        state.activeMentor = mentorValue || '';
+        state.selectedRows.clear();
+        try {
+          localStorage.setItem('monev_active_mentor', state.activeMentor);
+        } catch (e) {}
+        el.activeMentorSelect.value = state.activeMentor;
+        populateFiltersAndMentors();
+        updateStats();
+        updateBatchBar();
+        renderTable();
       }
 
       function setSavingState(saving) {
@@ -2335,28 +2568,100 @@
         }
       }
 
-      function getPendingData() {
+      function matchesActiveMentor(item) {
+        if (!state.activeMentor) return true;
+        if (state.activeMentor === UNASSIGNED_MENTOR_KEY) {
+          return !String(item.namaMentor || '').trim();
+        }
+        return normText(item.namaMentor) === normText(state.activeMentor);
+      }
+
+      function getScopedAllData() {
+        return state.allData.filter(matchesActiveMentor);
+      }
+
+      function getScopedPendingData() {
         return state.allData.filter(function (item) {
-          return item.status === 'belum';
+          return item.status === 'belum' && matchesActiveMentor(item);
         });
       }
 
       function populateFiltersAndMentors() {
-        const setPeriode = new Set();
-        const setUniv = new Set();
-        const setMentors = new Set();
+        const mentorCounts = new Map();
+        const allMentorsSet = new Set();
+        let unassignedPendingCount = 0;
+        let unassignedTotalCount = 0;
 
         state.allData.forEach(function (item) {
-          if (item.namaMentor) setMentors.add(item.namaMentor);
-          if (item.status === 'belum') {
-            if (item.periode) setPeriode.add(item.periode);
-            if (item.universitas) setUniv.add(item.universitas);
+          const m = String(item.namaMentor || '').trim();
+          if (m) {
+            allMentorsSet.add(m);
+            if (!mentorCounts.has(m)) {
+              mentorCounts.set(m, { pending: 0, total: 0 });
+            }
+            const stat = mentorCounts.get(m);
+            stat.total++;
+            if (item.status === 'belum') stat.pending++;
+          } else {
+            unassignedTotalCount++;
+            if (item.status === 'belum') unassignedPendingCount++;
           }
         });
 
-        if (state.lastMentorName) {
-          setMentors.add(state.lastMentorName);
+        // Pastikan activeMentor masih valid di daftar
+        if (
+          state.activeMentor &&
+          state.activeMentor !== UNASSIGNED_MENTOR_KEY &&
+          !Array.from(allMentorsSet).some(function (m) { return normText(m) === normText(state.activeMentor); })
+        ) {
+          state.activeMentor = '';
         }
+        if (state.activeMentor === UNASSIGNED_MENTOR_KEY && unassignedTotalCount === 0) {
+          state.activeMentor = '';
+        }
+
+        // Isi Dropdown Pemilih Mentor Aktif
+        const sortedMentors = Array.from(allMentorsSet).sort(function (a, b) {
+          return a.localeCompare(b, 'id');
+        });
+
+        let htmlActiveMentor = '<option value="">Semua Mentor (Dikelompokkan per Mentor)</option>';
+        sortedMentors.forEach(function (m) {
+          const info = mentorCounts.get(m) || { pending: 0, total: 0 };
+          const sel = normText(m) === normText(state.activeMentor) ? ' selected' : '';
+          htmlActiveMentor += '<option value="' + escapeHtml(m) + '"' + sel + '>' + escapeHtml(m) + ' (' + info.pending + ' menunggu)</option>';
+        });
+        if (unassignedTotalCount > 0) {
+          const selUn = state.activeMentor === UNASSIGNED_MENTOR_KEY ? ' selected' : '';
+          htmlActiveMentor += '<option value="' + UNASSIGNED_MENTOR_KEY + '"' + selUn + '>Mentor Belum Ditentukan (' + unassignedPendingCount + ' menunggu)</option>';
+        }
+        el.activeMentorSelect.innerHTML = htmlActiveMentor;
+
+        // Perbarui banner deskripsi & chip mentor aktif
+        if (state.activeMentor === UNASSIGNED_MENTOR_KEY) {
+          el.mentorSelectorDesc.textContent = 'Menampilkan peserta yang belum memiliki Nama Mentor di DB Monev.';
+          el.btnShowAllMentors.style.display = 'inline-flex';
+          el.activeMentorChip.textContent = 'Filter: Mentor Belum Ditentukan';
+          el.activeMentorChip.classList.add('visible');
+        } else if (state.activeMentor) {
+          el.mentorSelectorDesc.textContent = 'Mode fokus aktif: Hanya menampilkan peserta bimbingan ' + state.activeMentor + ' sehingga tidak tercampur dengan mentor lain.';
+          el.btnShowAllMentors.style.display = 'inline-flex';
+          el.activeMentorChip.textContent = 'Mentor: ' + state.activeMentor;
+          el.activeMentorChip.classList.add('visible');
+        } else {
+          el.mentorSelectorDesc.textContent = 'Pilih Nama Mentor Anda untuk menampilkan hanya peserta bimbingan Anda agar tidak tercampur dengan mentor lain.';
+          el.btnShowAllMentors.style.display = 'none';
+          el.activeMentorChip.textContent = '';
+          el.activeMentorChip.classList.remove('visible');
+        }
+
+        // Isi filter Periode & Universitas dari data menunggu sesuai mentor aktif
+        const setPeriode = new Set();
+        const setUniv = new Set();
+        getScopedPendingData().forEach(function (item) {
+          if (item.periode) setPeriode.add(item.periode);
+          if (item.universitas) setUniv.add(item.universitas);
+        });
 
         let htmlPeriode = '<option value="">Semua Periode</option>';
         Array.from(setPeriode).sort().forEach(function (p) {
@@ -2372,19 +2677,32 @@
         });
         el.filterUniversitas.innerHTML = htmlUniv;
 
+        // Isi datalist saran Nama Mentor
+        if (state.lastMentorName) allMentorsSet.add(state.lastMentorName);
         let htmlMentors = '';
-        Array.from(setMentors).sort().forEach(function (m) {
+        Array.from(allMentorsSet).sort().forEach(function (m) {
           htmlMentors += '<option value="' + escapeHtml(m) + '"></option>';
         });
         el.mentorSuggestions.innerHTML = htmlMentors;
       }
 
       function updateStats() {
-        const total = state.allData.length;
+        // Total global untuk badge sidebar
+        let globalPending = 0;
+        let globalDone = 0;
+        state.allData.forEach(function (item) {
+          if (item.status === 'selesai') globalDone++;
+          else globalPending++;
+        });
+        el.navPendingCount.textContent = globalPending;
+        el.navDoneCount.textContent = globalDone;
+
+        // Metrik sesuai mentor aktif (atau global jika semua mentor)
+        const scoped = getScopedAllData();
+        const total = scoped.length;
         let pending = 0;
         let done = 0;
-
-        state.allData.forEach(function (item) {
+        scoped.forEach(function (item) {
           if (item.status === 'selesai') done++;
           else pending++;
         });
@@ -2396,10 +2714,15 @@
         el.statTotal.textContent = total;
         el.statPercent.textContent = pct + '%';
         el.progressFill.style.width = pct + '%';
-
         el.badgePending.textContent = pending + ' peserta';
-        el.navPendingCount.textContent = pending;
-        el.navDoneCount.textContent = done;
+
+        if (state.activeMentor && state.activeMentor !== UNASSIGNED_MENTOR_KEY) {
+          el.statPendingSub.textContent = 'bimbingan Anda';
+          el.statTotalSub.textContent = 'mentor terpilih';
+        } else {
+          el.statPendingSub.textContent = 'menunggu diisi';
+          el.statTotalSub.textContent = 'di DB Monev';
+        }
       }
 
       function updateFilterIndicators(shownCount, totalPendingCount) {
@@ -2411,34 +2734,45 @@
         el.filterCountBadge.textContent = activeFilters;
         el.filterCountBadge.classList.toggle('visible', activeFilters > 0);
 
-        const hasAnyFilter = activeFilters > 0 || state.searchQuery.trim().length > 0;
+        const hasAnyFilter = activeFilters > 0 || state.searchQuery.trim().length > 0 || state.searchScope !== 'all';
         el.btnResetFilters.classList.toggle('visible', hasAnyFilter);
         el.btnClearSearch.classList.toggle('visible', state.searchQuery.length > 0);
-        el.resultCountText.textContent = 'Menampilkan ' + shownCount + ' dari ' + totalPendingCount + ' antrean evaluasi';
+        el.resultCountText.textContent = 'Menampilkan ' + shownCount + ' dari ' + totalPendingCount + ' peserta menunggu evaluasi';
       }
 
       function getFilteredData() {
         const q = state.searchQuery.toLowerCase().trim();
+        const scope = state.searchScope;
         const periode = state.selectedPeriode;
         const univ = state.selectedUniversitas;
 
-        // Halaman depan HANYA menampilkan peserta yang belum dievaluasi
+        // Halaman depan HANYA menampilkan peserta yang belum dievaluasi & sesuai Nama Mentor aktif
         const filtered = state.allData.filter(function (item) {
           if (item.status !== 'belum') return false;
+          if (!matchesActiveMentor(item)) return false;
           if (periode && item.periode !== periode) return false;
           if (univ && item.universitas !== univ) return false;
 
           if (q) {
-            const haystack = [
-              item.noMonev,
-              item.no,
-              item.nama,
-              item.nim,
-              item.prodi,
-              item.universitas,
-              item.periode,
-              item.namaMentor
-            ].join(' ').toLowerCase();
+            let haystack = '';
+            if (scope === 'peserta') {
+              haystack = [item.nama, item.nim, item.noMonev].join(' ').toLowerCase();
+            } else if (scope === 'univ_prodi') {
+              haystack = [item.universitas, item.prodi].join(' ').toLowerCase();
+            } else if (scope === 'mentor') {
+              haystack = String(item.namaMentor || '').toLowerCase();
+            } else {
+              haystack = [
+                item.noMonev,
+                item.no,
+                item.nama,
+                item.nim,
+                item.prodi,
+                item.universitas,
+                item.periode,
+                item.namaMentor
+              ].join(' ').toLowerCase();
+            }
 
             if (haystack.indexOf(q) === -1) return false;
           }
@@ -2459,6 +2793,25 @@
         return filtered;
       }
 
+      function groupRowsByMentor(rows) {
+        const groups = new Map();
+        rows.forEach(function (item) {
+          const mentorName = String(item.namaMentor || '').trim();
+          const key = mentorName || UNASSIGNED_MENTOR_KEY;
+          const label = mentorName || 'Mentor Belum Ditentukan';
+          if (!groups.has(key)) {
+            groups.set(key, { key: key, label: label, items: [] });
+          }
+          groups.get(key).items.push(item);
+        });
+
+        return Array.from(groups.values()).sort(function (a, b) {
+          if (a.key === UNASSIGNED_MENTOR_KEY) return 1;
+          if (b.key === UNASSIGNED_MENTOR_KEY) return -1;
+          return a.label.localeCompare(b.label, 'id');
+        });
+      }
+
       function updateBatchBar() {
         const count = state.selectedRows.size;
         el.batchCountText.textContent = count + ' peserta dipilih';
@@ -2477,12 +2830,16 @@
       }
 
       function renderTable() {
-        const pendingAll = getPendingData();
+        const pendingScoped = getScopedPendingData();
         const rows = getFilteredData();
-        updateFilterIndicators(rows.length, pendingAll.length);
+        updateFilterIndicators(rows.length, pendingScoped.length);
 
         if (rows.length === 0) {
-          const isAllDone = pendingAll.length === 0 && state.allData.length > 0;
+          const isAllDone = pendingScoped.length === 0 && getScopedAllData().length > 0;
+          const mentorTitle = (state.activeMentor && state.activeMentor !== UNASSIGNED_MENTOR_KEY)
+            ? 'Semua evaluasi untuk ' + state.activeMentor + ' telah selesai!'
+            : 'Semua evaluasi mentor telah terisi!';
+
           el.tableContainer.innerHTML =
             '<div class="state-box">' +
               '<div class="state-icon" style="' + (isAllDone ? 'background: var(--done-bg); color: var(--done-text);' : '') + '">' +
@@ -2490,11 +2847,11 @@
                   ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>'
                   : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') +
               '</div>' +
-              '<div class="state-title">' + (isAllDone ? 'Semua evaluasi mentor telah terisi!' : 'Tidak ada antrean ditemukan') + '</div>' +
+              '<div class="state-title">' + (isAllDone ? escapeHtml(mentorTitle) : 'Tidak ada peserta ditemukan') + '</div>' +
               '<div class="state-desc">' +
                 (isAllDone
-                  ? 'Seluruh peserta magang pada DB Monev sudah selesai dievaluasi. Anda dapat melihat dan mengunduh laporannya di halaman Hasil Evaluasi.'
-                  : 'Coba ubah kata kunci pencarian atau reset filter yang sedang aktif.') +
+                  ? 'Tidak ada lagi peserta yang menunggu evaluasi. Anda dapat melihat dan mengunduh laporannya di halaman Hasil Evaluasi.'
+                  : 'Coba ubah kata kunci pencarian (Nama Peserta, Universitas/Prodi, atau Nama Mentor) atau reset filter aktif.') +
               '</div>' +
               (isAllDone
                 ? '<a href="hasilevaluasi.html" class="btn btn-primary">Buka Halaman Hasil Evaluasi &rarr;</a>'
@@ -2503,7 +2860,10 @@
           return;
         }
 
-        const allVisibleSelected = rows.length > 0 && rows.every(function (r) {
+        const isGroupedMode = !state.activeMentor;
+        const groups = isGroupedMode ? groupRowsByMentor(rows) : [{ key: state.activeMentor, label: state.activeMentor, items: rows }];
+
+        const allVisibleSelected = !isGroupedMode && rows.length > 0 && rows.every(function (r) {
           return state.selectedRows.has(r.rowNumber);
         });
 
@@ -2513,9 +2873,11 @@
             '<thead>' +
               '<tr>' +
                 '<th class="col-check">' +
-                  '<label class="cb-wrap" title="Pilih semua yang tampil">' +
-                    '<input type="checkbox" class="cb" data-select-all="1"' + (allVisibleSelected ? ' checked' : '') + ' aria-label="Pilih semua peserta">' +
-                  '</label>' +
+                  (isGroupedMode
+                    ? '<span title="Pilih mentor terlebih dahulu untuk pilih semua" style="color: var(--text-muted); font-size: 11px;">#</span>'
+                    : '<label class="cb-wrap" title="Pilih semua peserta mentor ini">' +
+                        '<input type="checkbox" class="cb" data-select-all="1"' + (allVisibleSelected ? ' checked' : '') + ' aria-label="Pilih semua peserta">' +
+                      '</label>') +
                 '</th>' +
                 '<th>NoMonev</th>' +
                 '<th>Peserta</th>' +
@@ -2527,76 +2889,104 @@
             '</thead>' +
             '<tbody>';
 
-        let mobileHtml =
-          '<div class="mobile-select-bar">' +
-            '<label class="mobile-select-label">' +
-              '<input type="checkbox" class="cb" data-select-all="1"' + (allVisibleSelected ? ' checked' : '') + '>' +
-              '<span>Pilih semua (' + rows.length + ')</span>' +
-            '</label>' +
-            '<span class="tabular">' + state.selectedRows.size + ' dipilih</span>' +
-          '</div>' +
-          '<div class="mobile-card-list">';
-
-        rows.forEach(function (item) {
-          const isSelected = state.selectedRows.has(item.rowNumber);
-          const idLabel = item.noMonev || ('#' + item.no);
-          const mentorDisplay = item.namaMentor
-            ? '<span class="mentor-tag">' + escapeHtml(item.namaMentor) + '</span>'
-            : '<span class="mentor-empty">Belum diisi</span>';
-
-          tableHtml +=
-            '<tr data-row="' + item.rowNumber + '" class="' + (isSelected ? 'row-selected' : '') + '">' +
-              '<td class="col-check">' +
-                '<label class="cb-wrap">' +
-                  '<input type="checkbox" class="cb" data-select-row="' + item.rowNumber + '"' + (isSelected ? ' checked' : '') + ' aria-label="Pilih ' + escapeHtml(item.nama) + '">' +
-                '</label>' +
-              '</td>' +
-              '<td class="cell-id mono">' + escapeHtml(idLabel) + '</td>' +
-              '<td>' +
-                '<div class="cell-name">' + escapeHtml(item.nama || '-') + '</div>' +
-                '<div class="cell-nim mono">' + escapeHtml(item.nim || '-') + '</div>' +
-              '</td>' +
-              '<td>' +
-                '<div class="cell-instansi">' + escapeHtml(item.universitas || '-') + '</div>' +
-                '<div class="cell-prodi">' + escapeHtml(item.prodi || '-') + '</div>' +
-              '</td>' +
-              '<td class="cell-periode">' + escapeHtml(item.periode || '-') + '</td>' +
-              '<td>' + mentorDisplay + '</td>' +
-              '<td style="text-align: right;">' +
-                '<button type="button" class="btn btn-primary btn-sm" data-action="open" data-row="' + item.rowNumber + '">Isi Evaluasi</button>' +
-              '</td>' +
-            '</tr>';
-
+        let mobileHtml = '';
+        if (!isGroupedMode) {
           mobileHtml +=
-            '<article class="m-card' + (isSelected ? ' row-selected' : '') + '" data-row="' + item.rowNumber + '">' +
-              '<div class="m-card-top">' +
-                '<div class="m-card-top-left">' +
+            '<div class="mobile-select-bar">' +
+              '<label class="mobile-select-label">' +
+                '<input type="checkbox" class="cb" data-select-all="1"' + (allVisibleSelected ? ' checked' : '') + '>' +
+                '<span>Pilih semua (' + rows.length + ')</span>' +
+              '</label>' +
+              '<span class="tabular">' + state.selectedRows.size + ' dipilih</span>' +
+            '</div>';
+        }
+        mobileHtml += '<div class="mobile-card-list">';
+
+        groups.forEach(function (group) {
+          if (isGroupedMode) {
+            tableHtml +=
+              '<tr class="mentor-group-row">' +
+                '<td colspan="7">' +
+                  '<div class="mentor-group-inner">' +
+                    '<div class="mentor-group-left">' +
+                      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>' +
+                      '<span>' + escapeHtml(group.label) + '</span>' +
+                      '<span class="mentor-group-count">' + group.items.length + ' peserta</span>' +
+                    '</div>' +
+                    '<button type="button" class="btn btn-outline btn-xs" data-focus-mentor="' + escapeHtml(group.key) + '">Fokus Mentor Ini &rarr;</button>' +
+                  '</div>' +
+                '</td>' +
+              '</tr>';
+
+            mobileHtml +=
+              '<div class="mobile-group-header">' +
+                '<span>' + escapeHtml(group.label) + ' (' + group.items.length + ')</span>' +
+                '<button type="button" class="btn btn-outline btn-xs" data-focus-mentor="' + escapeHtml(group.key) + '">Fokus</button>' +
+              '</div>';
+          }
+
+          group.items.forEach(function (item) {
+            const isSelected = state.selectedRows.has(item.rowNumber);
+            const idLabel = item.noMonev || ('#' + item.no);
+            const mentorDisplay = item.namaMentor
+              ? '<span class="mentor-tag">' + escapeHtml(item.namaMentor) + '</span>'
+              : '<span class="mentor-empty">Belum ditentukan</span>';
+
+            tableHtml +=
+              '<tr data-row="' + item.rowNumber + '" class="data-row ' + (isSelected ? 'row-selected' : '') + '">' +
+                '<td class="col-check">' +
                   '<label class="cb-wrap">' +
                     '<input type="checkbox" class="cb" data-select-row="' + item.rowNumber + '"' + (isSelected ? ' checked' : '') + ' aria-label="Pilih ' + escapeHtml(item.nama) + '">' +
                   '</label>' +
-                  '<span class="m-card-id mono">' + escapeHtml(idLabel) + '</span>' +
+                '</td>' +
+                '<td class="cell-id mono">' + escapeHtml(idLabel) + '</td>' +
+                '<td>' +
+                  '<div class="cell-name">' + escapeHtml(item.nama || '-') + '</div>' +
+                  '<div class="cell-nim mono">' + escapeHtml(item.nim || '-') + '</div>' +
+                '</td>' +
+                '<td>' +
+                  '<div class="cell-instansi">' + escapeHtml(item.universitas || '-') + '</div>' +
+                  '<div class="cell-prodi">' + escapeHtml(item.prodi || '-') + '</div>' +
+                '</td>' +
+                '<td class="cell-periode">' + escapeHtml(item.periode || '-') + '</td>' +
+                '<td>' + mentorDisplay + '</td>' +
+                '<td style="text-align: right;">' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-action="open" data-row="' + item.rowNumber + '">Isi Evaluasi</button>' +
+                '</td>' +
+              '</tr>';
+
+            mobileHtml +=
+              '<article class="m-card' + (isSelected ? ' row-selected' : '') + '" data-row="' + item.rowNumber + '">' +
+                '<div class="m-card-top">' +
+                  '<div class="m-card-top-left">' +
+                    '<label class="cb-wrap">' +
+                      '<input type="checkbox" class="cb" data-select-row="' + item.rowNumber + '"' + (isSelected ? ' checked' : '') + ' aria-label="Pilih ' + escapeHtml(item.nama) + '">' +
+                    '</label>' +
+                    '<span class="m-card-id mono">' + escapeHtml(idLabel) + '</span>' +
+                  '</div>' +
+                  '<span class="badge badge-pending"><span class="badge-dot"></span>Menunggu Evaluasi</span>' +
                 '</div>' +
-                '<span class="badge badge-pending"><span class="badge-dot"></span>Perlu Evaluasi</span>' +
-              '</div>' +
-              '<div class="m-card-name">' + escapeHtml(item.nama || '-') + '</div>' +
-              '<div class="m-card-nim mono">' + escapeHtml(item.nim || '-') + '</div>' +
-              '<div class="m-card-meta">' +
-                '<div class="m-card-meta-row">' +
-                  '<span class="m-card-meta-label">Kampus:</span>' +
-                  '<span>' + escapeHtml(item.universitas || '-') + (item.prodi ? ' — ' + escapeHtml(item.prodi) : '') + '</span>' +
+                '<div class="m-card-name">' + escapeHtml(item.nama || '-') + '</div>' +
+                '<div class="m-card-nim mono">' + escapeHtml(item.nim || '-') + '</div>' +
+                '<div class="m-card-meta">' +
+                  '<div class="m-card-meta-row">' +
+                    '<span class="m-card-meta-label">Kampus:</span>' +
+                    '<span>' + escapeHtml(item.universitas || '-') + (item.prodi ? ' — ' + escapeHtml(item.prodi) : '') + '</span>' +
+                  '</div>' +
+                  '<div class="m-card-meta-row">' +
+                    '<span class="m-card-meta-label">Periode:</span>' +
+                    '<span>' + escapeHtml(item.periode || '-') + '</span>' +
+                  '</div>' +
+                  '<div class="m-card-meta-row">' +
+                    '<span class="m-card-meta-label">Mentor:</span>' +
+                    '<span>' + escapeHtml(item.namaMentor || 'Belum ditentukan') + '</span>' +
+                  '</div>' +
                 '</div>' +
-                '<div class="m-card-meta-row">' +
-                  '<span class="m-card-meta-label">Periode:</span>' +
-                  '<span>' + escapeHtml(item.periode || '-') + '</span>' +
+                '<div class="m-card-action">' +
+                  '<button type="button" class="btn btn-primary" data-action="open" data-row="' + item.rowNumber + '">Isi Evaluasi Mentor</button>' +
                 '</div>' +
-                (item.namaMentor
-                  ? '<div class="m-card-meta-row"><span class="m-card-meta-label">Mentor:</span><span>' + escapeHtml(item.namaMentor) + '</span></div>'
-                  : '') +
-              '</div>' +
-              '<div class="m-card-action">' +
-                '<button type="button" class="btn btn-primary" data-action="open" data-row="' + item.rowNumber + '">Isi Evaluasi Mentor</button>' +
-              '</div>' +
-            '</article>';
+              '</article>';
+          });
         });
 
         tableHtml += '</tbody></table></div>';
@@ -2627,7 +3017,24 @@
         el.btnNextItem.style.display = 'inline-flex';
         el.btnPrevItem.disabled = idx <= 0;
         el.btnNextItem.disabled = idx >= list.length - 1;
-        el.drawerPos.textContent = 'Antrean ' + (idx + 1) + ' dari ' + list.length;
+        el.drawerPos.textContent = 'Peserta ' + (idx + 1) + ' dari ' + list.length;
+      }
+
+      function configureMentorField(assignedMentor) {
+        const cleanAssigned = String(assignedMentor || '').trim();
+        if (cleanAssigned) {
+          el.mentorInput.value = cleanAssigned;
+          el.mentorInput.readOnly = true;
+          el.mentorLockBadge.classList.add('visible');
+          el.mentorHelperText.textContent = 'Nama Mentor terkunci sesuai data bimbingan pada DB Monev agar tidak tercampur dengan mentor lain.';
+        } else {
+          el.mentorInput.readOnly = false;
+          el.mentorInput.value = (state.activeMentor && state.activeMentor !== UNASSIGNED_MENTOR_KEY)
+            ? state.activeMentor
+            : (state.lastMentorName || '');
+          el.mentorLockBadge.classList.remove('visible');
+          el.mentorHelperText.textContent = 'Peserta ini belum memiliki Nama Mentor di DB Monev. Silakan masukkan Nama Mentor pembimbingnya.';
+        }
       }
 
       function openDrawerByRow(rowNumber) {
@@ -2650,11 +3057,9 @@
         el.dProdi.textContent = item.prodi || '-';
         el.dUniversitas.textContent = item.universitas || '-';
 
-        // Isi Nama Mentor dari data baris, atau otomatis dari nama mentor terakhir yang dipakai
-        el.mentorInput.value = item.namaMentor || state.lastMentorName || '';
-        el.evalTextarea.value = item.evaluasi || '';
+        configureMentorField(item.namaMentor);
 
-        state.initialMentorName = el.mentorInput.value;
+        el.evalTextarea.value = item.evaluasi || '';
         state.initialDrawerText = el.evalTextarea.value;
         el.btnReuseLast.style.display = state.lastSavedText ? 'inline-flex' : 'none';
         updateCharCount();
@@ -2663,7 +3068,7 @@
 
         document.querySelectorAll('.tpl-btn').forEach(function (b) { b.classList.remove('selected'); });
 
-        const nextPending = findNextPendingItem(item.rowNumber);
+        const nextPending = findNextPendingItem(item.rowNumber, item.namaMentor);
         el.btnSaveOnly.style.display = 'inline-flex';
         el.btnSaveOnly.textContent = 'Simpan';
         el.btnSaveNext.style.display = nextPending ? 'inline-flex' : 'none';
@@ -2678,6 +3083,22 @@
         });
         if (selectedItems.length === 0) return;
 
+        // Cegah evaluasi massal lintas Nama Mentor agar data tidak tercampur
+        const distinctAssignedMentors = new Set();
+        let assignedMentorName = '';
+        selectedItems.forEach(function (it) {
+          const m = String(it.namaMentor || '').trim();
+          if (m) {
+            distinctAssignedMentors.add(normText(m));
+            assignedMentorName = m;
+          }
+        });
+
+        if (distinctAssignedMentors.size > 1) {
+          showToast('Evaluasi massal hanya boleh untuk peserta dengan Nama Mentor yang sama agar tidak tercampur.', true);
+          return;
+        }
+
         state.drawerMode = 'batch';
         state.currentItem = null;
 
@@ -2688,14 +3109,14 @@
         el.btnPrevItem.style.display = 'none';
         el.btnNextItem.style.display = 'none';
 
-        el.batchSummaryTitle.textContent = 'Nama Mentor & evaluasi akan disimpan ke ' + selectedItems.length + ' peserta:';
+        el.batchSummaryTitle.textContent = 'Evaluasi akan disimpan ke ' + selectedItems.length + ' peserta:';
         el.batchNamesList.innerHTML = selectedItems.map(function (it) {
           return '<span class="batch-name-tag">' + escapeHtml(it.nama || it.noMonev || '-') + '</span>';
         }).join('');
 
-        el.mentorInput.value = state.lastMentorName || '';
+        configureMentorField(assignedMentorName);
+
         el.evalTextarea.value = '';
-        state.initialMentorName = el.mentorInput.value;
         state.initialDrawerText = '';
         el.btnReuseLast.style.display = state.lastSavedText ? 'inline-flex' : 'none';
         updateCharCount();
@@ -2718,7 +3139,7 @@
 
         if (window.innerWidth > 768) {
           setTimeout(function () {
-            if (!el.mentorInput.value.trim()) {
+            if (!el.mentorInput.readOnly && !el.mentorInput.value.trim()) {
               el.mentorInput.focus();
             } else {
               el.evalTextarea.focus();
@@ -2745,14 +3166,23 @@
         showDrawerError('');
       }
 
-      function findNextPendingItem(excludeRowNumber) {
+      function findNextPendingItem(excludeRowNumber, preferredMentor) {
         const filteredPending = getFilteredData().filter(function (d) {
           return d.status === 'belum' && d.rowNumber !== excludeRowNumber;
         });
+
+        // Prioritaskan peserta berikutnya dari Nama Mentor yang sama
+        if (preferredMentor) {
+          const sameMentorNext = filteredPending.find(function (d) {
+            return normText(d.namaMentor) === normText(preferredMentor);
+          });
+          if (sameMentorNext) return sameMentorNext;
+        }
+
         if (filteredPending.length > 0) return filteredPending[0];
 
-        return state.allData.find(function (d) {
-          return d.status === 'belum' && d.rowNumber !== excludeRowNumber;
+        return getScopedPendingData().find(function (d) {
+          return d.rowNumber !== excludeRowNumber;
         }) || null;
       }
 
@@ -2792,7 +3222,8 @@
           nim: targetItem.nim,
           nama: targetItem.nama,
           namaMentor: namaMentor,
-          evaluasi: teks
+          evaluasi: teks,
+          allowMentorChange: false
         };
 
         try {
@@ -2823,7 +3254,7 @@
           showToast('Evaluasi untuk ' + targetItem.nama + ' tersimpan & dipindahkan ke Hasil Evaluasi.', false);
 
           if (continueToNext) {
-            const nextItem = findNextPendingItem(targetItem.rowNumber);
+            const nextItem = findNextPendingItem(targetItem.rowNumber, targetItem.namaMentor);
             if (nextItem) {
               openDrawerByRow(nextItem.rowNumber);
               return;
@@ -2896,9 +3327,10 @@
           updateBatchBar();
           renderTable();
 
-          const msg = res.failedCount > 0
-            ? 'Tersimpan untuk ' + res.updated.length + ' peserta (' + res.failedCount + ' tidak ditemukan).'
-            : 'Evaluasi berhasil disimpan untuk ' + res.updated.length + ' peserta.';
+          let msg = 'Evaluasi berhasil disimpan untuk ' + res.updated.length + ' peserta.';
+          if (res.mismatchMentorCount > 0) {
+            msg += ' (' + res.mismatchMentorCount + ' dilewati karena berbeda mentor).';
+          }
           showToast(msg, false);
           closeDrawer(true);
         } catch (err) {
@@ -2912,7 +3344,28 @@
       el.btnCloseSidebar.addEventListener('click', function () { toggleSidebar(false); });
       el.sidebarBackdrop.addEventListener('click', function () { toggleSidebar(false); });
 
+      // Pemilih Mentor Aktif
+      el.activeMentorSelect.addEventListener('change', function (e) {
+        setActiveMentor(e.target.value);
+      });
+
+      el.btnShowAllMentors.addEventListener('click', function () {
+        setActiveMentor('');
+      });
+
       // Filter, Search & Sort
+      el.searchScope.addEventListener('change', function (e) {
+        state.searchScope = e.target.value;
+        const placeholders = {
+          all: 'Cari Nama Peserta, Universitas / Prodi, atau Nama Mentor...',
+          peserta: 'Ketik Nama Peserta atau NIM...',
+          univ_prodi: 'Ketik Asal Universitas atau Prodi / Jurusan...',
+          mentor: 'Ketik Nama Mentor / Pembimbing...'
+        };
+        el.searchInput.placeholder = placeholders[state.searchScope] || placeholders.all;
+        renderTable();
+      });
+
       el.searchInput.addEventListener('input', function (e) {
         state.searchQuery = e.target.value;
         renderTable();
@@ -2942,10 +3395,13 @@
 
       el.btnResetFilters.addEventListener('click', function () {
         state.searchQuery = '';
+        state.searchScope = 'all';
         state.selectedPeriode = '';
         state.selectedUniversitas = '';
         state.sortBy = 'default';
         el.searchInput.value = '';
+        el.searchScope.value = 'all';
+        el.searchInput.placeholder = 'Cari Nama Peserta, Universitas / Prodi, atau Nama Mentor...';
         el.filterPeriode.value = '';
         el.filterUniversitas.value = '';
         el.sortBy.value = 'default';
@@ -2959,7 +3415,7 @@
 
       el.btnRefresh.addEventListener('click', loadData);
 
-      // Event Delegation: Checkbox & Buka Drawer
+      // Event Delegation: Checkbox, Fokus Mentor & Buka Drawer
       el.tableContainer.addEventListener('change', function (e) {
         const selectAll = e.target.closest('[data-select-all]');
         if (selectAll) {
@@ -2985,6 +3441,13 @@
       });
 
       el.tableContainer.addEventListener('click', function (e) {
+        const focusBtn = e.target.closest('[data-focus-mentor]');
+        if (focusBtn) {
+          e.stopPropagation();
+          setActiveMentor(focusBtn.getAttribute('data-focus-mentor'));
+          return;
+        }
+
         if (e.target.closest('.cb-wrap') || e.target.closest('.mobile-select-bar') || e.target.type === 'checkbox') {
           return;
         }
