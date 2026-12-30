@@ -1596,7 +1596,6 @@
 
       // =========================================================================
       // KONFIGURASI API GOOGLE APPS SCRIPT
-      // Ganti dengan URL Web App hasil Deploy Code.gs Anda (berakhiran /exec)
       // =========================================================================
       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxmwzvesZLciBPHXXITke5CU5da8xXbkIVYtgVEdBrAoMiLwlquLlZTAWqy4URffYtM/exec';
 
@@ -2036,7 +2035,6 @@
 
         const ws = XLSX.utils.aoa_to_sheet(sheetData);
 
-        // Merge sel untuk judul kop laporan
         ws['!merges'] = [
           { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
           { s: { r: 1, c: 0 }, e: { r: 1, c: 8 } },
@@ -2044,17 +2042,16 @@
           { s: { r: 3, c: 0 }, e: { r: 3, c: 8 } }
         ];
 
-        // Atur lebar kolom agar rapi dan mudah dibaca untuk laporan
         ws['!cols'] = [
-          { wch: 5 },   // No
-          { wch: 14 },  // NoMonev
-          { wch: 24 },  // Nama Peserta
-          { wch: 16 },  // NIM
-          { wch: 22 },  // Prodi / Jurusan
-          { wch: 26 },  // Asal Universitas
-          { wch: 22 },  // Periode Magang
-          { wch: 22 },  // Nama Mentor
-          { wch: 52 }   // Evaluasi Mentor
+          { wch: 5 },
+          { wch: 14 },
+          { wch: 24 },
+          { wch: 16 },
+          { wch: 22 },
+          { wch: 26 },
+          { wch: 22 },
+          { wch: 22 },
+          { wch: 52 }
         ];
 
         const wb = XLSX.utils.book_new();
@@ -2094,7 +2091,7 @@
         const tglCetak = formatTanggalIndonesia(now);
 
         // --- KOP LAPORAN ---
-        doc.setFillColor(15, 76, 92); // #0F4C5C
+        doc.setFillColor(15, 76, 92);
         doc.rect(0, 0, pageWidth, 4, 'F');
 
         doc.setFont('helvetica', 'bold');
@@ -2180,7 +2177,6 @@
             6: { cellWidth: 'auto' }
           },
           didDrawPage: function () {
-            // Footer setiap halaman
             doc.setDrawColor(226, 232, 240);
             doc.setLineWidth(0.3);
             doc.line(marginX, pageHeight - 13, pageWidth - marginX, pageHeight - 13);
@@ -2211,7 +2207,6 @@
         doc.setFont('helvetica', 'normal');
         doc.text('( ............................................................ )', signX, finalY + 29);
 
-        // Penomoran halaman "Halaman X dari Y"
         const totalPages = doc.internal.getNumberOfPages();
         for (let p = 1; p <= totalPages; p++) {
           doc.setPage(p);
@@ -2293,7 +2288,8 @@
             nim: state.currentItem.nim,
             nama: state.currentItem.nama,
             namaMentor: namaMentor,
-            evaluasi: evaluasi
+            evaluasi: evaluasi,
+            allowMentorChange: true
           });
 
           state.isSaving = false;
