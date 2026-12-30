@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hasil Evaluasi Mentor — BBPOM Yogyakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Library Export Excel (.xlsx) & PDF Laporan Profesional -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F4F6F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F4F8;
+      --bg-hover: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent: #0F4C5C;
+      --accent-hover: #0A3844;
+      --accent-soft: #ECF4F6;
+      --accent-border: #C4DCE2;
+
+      --sidebar-bg: #0B2D38;
+      --sidebar-hover: rgba(255, 255, 255, 0.08);
+      --sidebar-active: rgba(255, 255, 255, 0.15);
+      --sidebar-width: 256px;
+
+      --excel-bg: #15803D;
+      --excel-hover: #166534;
+      --pdf-bg: #B91C1C;
+      --pdf-hover: #991B1B;
+
+      --done-bg: #ECFDF3;
+      --done-border: #ABEFC6;
+      --done-text: #067647;
+      --done-dot: #16A34A;
+
+      --pending-dot: #D97706;
+
+      --danger: #B42318;
+      --danger-bg: #FEF3F2;
+      --danger-border: #FECDCA;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-drawer: -12px 0 36px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell Layout dengan Sidebar Kiri */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 38;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      color: #FFFFFF;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 39;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sidebar-header {
+      padding: 20px 18px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 2px;
+    }
+
+    .sidebar-close-btn {
+      display: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.45);
+      padding: 4px 10px 8px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--sidebar-hover);
+      color: #FFFFFF;
+    }
+
+    .nav-link.active {
+      background: var(--sidebar-active);
+      color: #FFFFFF;
+      box-shadow: inset 3px 0 0 #38BDF8;
+    }
+
+    .nav-link-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .nav-badge.pending {
+      background: #F59E0B;
+      color: #0F172A;
+    }
+
+    .nav-badge.done {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.45;
+    }
+
+    .sidebar-footer strong {
+      display: block;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Main Workspace */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .btn-menu-mobile {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--done-dot);
+    }
+
+    .sync-pill.loading .sync-dot {
+      background: var(--pending-dot);
+    }
+
+    .sync-pill.error .sync-dot {
+      background: var(--danger);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-excel {
+      background: var(--excel-bg);
+      color: #FFFFFF;
+    }
+
+    .btn-excel:hover:not(:disabled) {
+      background: var(--excel-hover);
+    }
+
+    .btn-pdf {
+      background: var(--pdf-bg);
+      color: #FFFFFF;
+    }
+
+    .btn-pdf:hover:not(:disabled) {
+      background: var(--pdf-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: #94A3B8;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      padding: 6.5px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Report Header Banner */
+    .report-hero {
+      background: linear-gradient(135deg, #0B2D38 0%, #0F4C5C 65%, #166074 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 6px 20px rgba(15, 76, 92, 0.16);
+    }
+
+    .hero-text h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+
+    .hero-text p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Metrics Bar */
+    .metrics-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .metric-cell {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-cell.is-done {
+      background: linear-gradient(180deg, #F4FDF8 0%, #FFFFFF 100%);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .metric-cell.is-done .metric-value {
+      color: var(--done-text);
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .toolbar-top {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .done-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--done-bg);
+      border: 1px solid var(--done-border);
+      color: var(--done-text);
+    }
+
+    .search-and-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+      min-width: 200px;
+    }
+
+    .search-box .icon-search {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .btn-filter-toggle {
+      display: none;
+    }
+
+    .filter-count-badge {
+      display: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 0 5px;
+      border-radius: 99px;
+      line-height: 1.5;
+    }
+
+    .filter-count-badge.visible {
+      display: inline-block;
+    }
+
+    .input,
+    .select {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .search-box .input {
+      width: 100%;
+      padding-left: 34px;
+      padding-right: 30px;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 10px 18px;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select {
+      max-width: 210px;
+      cursor: pointer;
+    }
+
+    .result-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-reset-filter {
+      display: none;
+      color: var(--accent);
+      font-weight: 600;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .btn-reset-filter.visible {
+      display: inline-block;
+    }
+
+    .btn-reset-filter:hover {
+      text-decoration: underline;
+    }
+
+    /* Desktop Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      transition: background-color 0.1s ease;
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .cell-no {
+      width: 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .cell-id {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cell-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .cell-nim {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cell-instansi {
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .cell-prodi {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .cell-periode {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mentor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 99px;
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .eval-text {
+      max-width: 340px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Mobile Card List */
+    .mobile-card-list {
+      display: none;
+    }
+
+    .m-card {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      cursor: pointer;
+    }
+
+    .m-card:last-child {
+      border-bottom: none;
+    }
+
+    .m-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .m-card-id {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .m-card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .m-card-nim {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      margin-bottom: 10px;
+    }
+
+    .m-card-meta {
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .m-card-eval {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    /* Empty & Loading States */
+    .state-box {
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .state-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .state-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .state-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 16px;
+    }
+
+    .skeleton-row {
+      display: flex;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skeleton-bar {
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #EEF0F3 25%, #F7F8FA 50%, #EEF0F3 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Drawer Detail & Revisi Evaluasi */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.44);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 540px;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-drawer);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .profile-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .profile-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .profile-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    .meta-item label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .meta-item span {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .textarea {
+      width: 100%;
+      min-height: 165px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+    }
+
+    .drawer-error {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .drawer-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 380px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close-btn {
+        display: inline-flex;
+      }
+
+      .main-area {
+        margin-left: 0;
+      }
+
+      .btn-menu-mobile {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .metrics-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .metric-cell:nth-child(1),
+      .metric-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+
+      .sync-pill {
+        display: none;
+      }
+
+      .container {
+        padding: 14px 14px 48px;
+      }
+
+      .report-hero {
+        padding: 16px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        flex: 1;
+      }
+
+      .toolbar-top {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        max-width: none;
+      }
+
+      .btn-filter-toggle {
+        display: inline-flex;
+        min-height: 44px;
+      }
+
+      .filter-bar {
+        display: none;
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-bar.mobile-open {
+        display: flex;
+      }
+
+      .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .select {
+        max-width: none;
+        width: 100%;
+      }
+
+      .input,
+      .select,
+      .textarea {
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      .table-wrap {
+        display: none;
+      }
+
+      .mobile-card-list {
+        display: block;
+      }
+
+      .drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        height: 90dvh;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(100%);
+      }
+
+      .drawer.open {
+        transform: translateY(0);
+      }
+
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 16px;
+        max-width: none;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .btn-refresh-text {
+        display: none;
+      }
+
+      .profile-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Backdrop Sidebar Mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar" id="appSidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Monev Mentor</div>
+            <div class="brand-sub">Magang PKL BBPOM DIY</div>
+          </div>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="btnCloseSidebar" aria-label="Tutup menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu Evaluasi</div>
+        <a href="index.html" class="nav-link">
+          <span class="nav-link-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span>Pengisian Evaluasi</span>
+          </span>
+          <span class="nav-badge pending" id="navPendingCount">0</span>
+        </a>
+
+        <a href="hasilevaluasi.html" class="nav-link active" aria-current="page">
+          <span class="nav-link-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Hasil Evaluasi</span>
+          </span>
+          <span class="nav-badge done" id="navDoneCount">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Balai Besar POM di Yogyakarta</strong>
+        Sistem Monitoring &amp; Evaluasi Peserta Magang / PKL
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <button type="button" class="btn-menu-mobile" id="btnOpenSidebar" aria-label="Buka menu navigasi">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div>
+              <div class="page-title">Hasil Evaluasi Mentor</div>
+              <div class="page-sub">Rekapitulasi &amp; laporan evaluasi peserta magang / PKL</div>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <span class="sync-pill loading" id="syncPill">
+              <span class="sync-dot"></span>
+              <span id="syncInfo">Menyinkronkan...</span>
+            </span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnRefresh">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span class="btn-refresh-text">Muat Ulang</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Hero Laporan & Tombol Download Excel / PDF -->
+        <section class="report-hero">
+          <div class="hero-text">
+            <h1>Laporan Hasil Evaluasi Mentor Magang / PKL</h1>
+            <p>Unduh rekapitulasi hasil evaluasi sesuai filter aktif dalam format laporan Excel (.xlsx) atau PDF siap cetak.</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-excel" id="btnDownloadExcel">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="M8 13h8"></path>
+                <path d="M8 17h8"></path>
+                <path d="M10 9h4"></path>
+              </svg>
+              <span>Download Excel</span>
+            </button>
+            <button type="button" class="btn btn-pdf" id="btnDownloadPdf">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download PDF</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Metrik Ringkas -->
+        <section class="metrics-bar" aria-label="Ringkasan Hasil Evaluasi">
+          <div class="metric-cell is-done">
+            <div class="metric-label">Total Terevaluasi</div>
+            <div class="metric-value-row">
+              <div class="metric-value mono" id="statDone">-</div>
+              <span class="metric-sub">peserta selesai</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Jumlah Mentor</div>
+            <div class="metric-value-row">
+              <div class="metric-value mono" id="statMentors">-</div>
+              <span class="metric-sub">mentor tercatat</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Asal Universitas</div>
+            <div class="metric-value-row">
+              <div class="metric-value mono" id="statUniv">-</div>
+              <span class="metric-sub">instansi kampus</span>
+            </div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">Capaian Evaluasi</div>
+            <div class="metric-value-row">
+              <div class="metric-value mono" id="statPercent">0%</div>
+              <span class="metric-sub" id="statRatio">dari 0 peserta</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Data Hasil Evaluasi -->
+        <section class="panel">
+          <div class="toolbar-top">
+            <div class="panel-title-wrap">
+              <span class="panel-title">Daftar Hasil Evaluasi</span>
+              <span class="done-pill" id="badgeDone">0 data</span>
+            </div>
+
+            <div class="search-and-toggle">
+              <div class="search-box">
+                <svg class="icon-search" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="input" id="searchInput" placeholder="Cari peserta, NIM, mentor, kampus, isi evaluasi...">
+                <button type="button" class="search-clear" id="btnClearSearch" aria-label="Hapus pencarian">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-filter-toggle" id="btnToggleFilters" aria-expanded="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                <span>Filter</span>
+                <span class="filter-count-badge" id="filterCountBadge">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Lanjutan -->
+          <div class="filter-bar" id="filterBar">
+            <div class="filter-controls">
+              <select class="select" id="filterMentor" aria-label="Filter Nama Mentor">
+                <option value="">Semua Mentor</option>
+              </select>
+              <select class="select" id="filterPeriode" aria-label="Filter Periode Magang">
+                <option value="">Semua Periode</option>
+              </select>
+              <select class="select" id="filterUniversitas" aria-label="Filter Asal Universitas">
+                <option value="">Semua Universitas</option>
+              </select>
+              <select class="select" id="sortBy" aria-label="Urutkan Data">
+                <option value="default">Urutan: Default Sheet</option>
+                <option value="nama_asc">Nama Peserta (A - Z)</option>
+                <option value="mentor_asc">Nama Mentor (A - Z)</option>
+                <option value="nomonev_asc">NoMonev (Naik)</option>
+                <option value="periode_desc">Periode (Terbaru)</option>
+              </select>
+            </div>
+
+            <div class="result-meta">
+              <span id="resultCountText" class="tabular">Memuat data...</span>
+              <button type="button" class="btn-reset-filter" id="btnResetFilters">Reset Filter</button>
+            </div>
+          </div>
+
+          <div id="tableContainer">
+            <div id="loadingSkeleton">
+              <div class="skeleton-row">
+                <div class="skeleton-bar" style="width: 30px;"></div>
+                <div class="skeleton-bar" style="width: 90px;"></div>
+                <div class="skeleton-bar" style="width: 22%;"></div>
+                <div class="skeleton-bar" style="width: 22%;"></div>
+                <div class="skeleton-bar" style="width: 16%;"></div>
+                <div class="skeleton-bar" style="width: 24%;"></div>
+              </div>
+              <div class="skeleton-row">
+                <div class="skeleton-bar" style="width: 30px;"></div>
+                <div class="skeleton-bar" style="width: 90px;"></div>
+                <div class="skeleton-bar" style="width: 20%;"></div>
+                <div class="skeleton-bar" style="width: 24%;"></div>
+                <div class="skeleton-bar" style="width: 16%;"></div>
+                <div class="skeleton-bar" style="width: 26%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Drawer Detail & Revisi Evaluasi -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title">Detail &amp; Revisi Evaluasi</div>
+      <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Tutup panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="profile-card">
+        <div class="profile-name" id="dNama">-</div>
+        <div class="cell-nim mono" id="dNoMonev">-</div>
+        <div class="profile-meta">
+          <div class="meta-item">
+            <label>NIM</label>
+            <span class="mono" id="dNim">-</span>
+          </div>
+          <div class="meta-item">
+            <label>Periode Magang</label>
+            <span id="dPeriode">-</span>
+          </div>
+          <div class="meta-item">
+            <label>Prodi / Jurusan</label>
+            <span id="dProdi">-</span>
+          </div>
+          <div class="meta-item">
+            <label>Asal Universitas</label>
+            <span id="dUniversitas">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="editMentorInput">Nama Mentor / Pembimbing</label>
+        <input type="text" id="editMentorInput" class="input" style="width: 100%;" list="mentorSuggestions">
+        <datalist id="mentorSuggestions"></datalist>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="editEvalTextarea">Catatan Evaluasi Mentor</label>
+        <textarea id="editEvalTextarea" class="textarea"></textarea>
+      </div>
+
+      <div class="drawer-error" id="drawerError"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-ghost" id="btnCancelDrawer">Tutup</button>
+      <button type="button" class="btn btn-primary" id="btnSaveRevision">Simpan Perubahan</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // KONFIGURASI API GOOGLE APPS SCRIPT
+      // Ganti dengan URL Web App hasil Deploy Code.gs Anda (berakhiran /exec)
+      // =========================================================================
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxmwzvesZLciBPHXXITke5CU5da8xXbkIVYtgVEdBrAoMiLwlquLlZTAWqy4URffYtM/exec';
+
+      const state = {
+        allData: [],
+        searchQuery: '',
+        selectedMentor: '',
+        selectedPeriode: '',
+        selectedUniversitas: '',
+        sortBy: 'default',
+        currentItem: null,
+        isSaving: false
+      };
+
+      const el = {
+        appSidebar: document.getElementById('appSidebar'),
+        sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+        btnOpenSidebar: document.getElementById('btnOpenSidebar'),
+        btnCloseSidebar: document.getElementById('btnCloseSidebar'),
+        navPendingCount: document.getElementById('navPendingCount'),
+        navDoneCount: document.getElementById('navDoneCount'),
+        syncPill: document.getElementById('syncPill'),
+        syncInfo: document.getElementById('syncInfo'),
+        btnRefresh: document.getElementById('btnRefresh'),
+        btnDownloadExcel: document.getElementById('btnDownloadExcel'),
+        btnDownloadPdf: document.getElementById('btnDownloadPdf'),
+        statDone: document.getElementById('statDone'),
+        statMentors: document.getElementById('statMentors'),
+        statUniv: document.getElementById('statUniv'),
+        statPercent: document.getElementById('statPercent'),
+        statRatio: document.getElementById('statRatio'),
+        badgeDone: document.getElementById('badgeDone'),
+        searchInput: document.getElementById('searchInput'),
+        btnClearSearch: document.getElementById('btnClearSearch'),
+        btnToggleFilters: document.getElementById('btnToggleFilters'),
+        filterCountBadge: document.getElementById('filterCountBadge'),
+        filterBar: document.getElementById('filterBar'),
+        filterMentor: document.getElementById('filterMentor'),
+        filterPeriode: document.getElementById('filterPeriode'),
+        filterUniversitas: document.getElementById('filterUniversitas'),
+        sortBy: document.getElementById('sortBy'),
+        resultCountText: document.getElementById('resultCountText'),
+        btnResetFilters: document.getElementById('btnResetFilters'),
+        tableContainer: document.getElementById('tableContainer'),
+        drawerBackdrop: document.getElementById('drawerBackdrop'),
+        detailDrawer: document.getElementById('detailDrawer'),
+        btnCloseDrawer: document.getElementById('btnCloseDrawer'),
+        btnCancelDrawer: document.getElementById('btnCancelDrawer'),
+        dNama: document.getElementById('dNama'),
+        dNoMonev: document.getElementById('dNoMonev'),
+        dNim: document.getElementById('dNim'),
+        dPeriode: document.getElementById('dPeriode'),
+        dProdi: document.getElementById('dProdi'),
+        dUniversitas: document.getElementById('dUniversitas'),
+        editMentorInput: document.getElementById('editMentorInput'),
+        mentorSuggestions: document.getElementById('mentorSuggestions'),
+        editEvalTextarea: document.getElementById('editEvalTextarea'),
+        drawerError: document.getElementById('drawerError'),
+        btnSaveRevision: document.getElementById('btnSaveRevision'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isApiConfigured() {
+        return GAS_API_URL && GAS_API_URL.indexOf('http') === 0 && GAS_API_URL.indexOf('PASTE_URL') === -1;
+      }
+
+      function toggleSidebar(open) {
+        el.appSidebar.classList.toggle('open', open);
+        el.sidebarBackdrop.classList.toggle('open', open);
+      }
+
+      function setSyncStatus(mode, text) {
+        el.syncPill.className = 'sync-pill' + (mode ? ' ' + mode : '');
+        el.syncInfo.textContent = text;
+      }
+
+      function showToast(message, isError) {
+        el.toast.textContent = message;
+        el.toast.className = 'toast show' + (isError ? ' error' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove('show');
+        }, 3400);
+      }
+
+      function showDrawerError(msg) {
+        if (!msg) {
+          el.drawerError.style.display = 'none';
+          el.drawerError.textContent = '';
+          return;
+        }
+        el.drawerError.textContent = msg;
+        el.drawerError.style.display = 'block';
+      }
+
+      function formatTanggalIndonesia(dateObj) {
+        const bulan = [
+          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        return dateObj.getDate() + ' ' + bulan[dateObj.getMonth()] + ' ' + dateObj.getFullYear();
+      }
+
+      async function apiGetData() {
+        const url = GAS_API_URL + (GAS_API_URL.indexOf('?') === -1 ? '?' : '&') + 'action=getData&_t=' + Date.now();
+        const response = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' saat memuat data.');
+        return await response.json();
+      }
+
+      async function apiPostData(payload) {
+        const response = await fetch(GAS_API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' saat menyimpan perubahan.');
+        return await response.json();
+      }
+
+      function getCompletedData() {
+        return state.allData.filter(function (item) {
+          return item.status === 'selesai';
+        });
+      }
+
+      async function loadData() {
+        if (!isApiConfigured()) {
+          setSyncStatus('error', 'URL API belum diatur');
+          renderErrorState('Silakan ganti variabel GAS_API_URL pada file hasilevaluasi.html dengan URL Web App Google Apps Script Anda.');
+          return;
+        }
+
+        el.btnRefresh.disabled = true;
+        setSyncStatus('loading', 'Memuat data...');
+
+        try {
+          const res = await apiGetData();
+          el.btnRefresh.disabled = false;
+
+          if (!res || !res.success) {
+            setSyncStatus('error', 'Gagal memuat');
+            renderErrorState(res ? res.message : 'Respon server tidak valid.');
+            return;
+          }
+
+          state.allData = res.data || [];
+          setSyncStatus('', 'Sinkron ' + (res.syncedAt || '-'));
+          populateFilters();
+          updateStats();
+          renderTable();
+        } catch (err) {
+          el.btnRefresh.disabled = false;
+          setSyncStatus('error', 'Koneksi terputus');
+          renderErrorState(err && err.message ? err.message : 'Koneksi ke server Apps Script gagal.');
+        }
+      }
+
+      function populateFilters() {
+        const completed = getCompletedData();
+        const setMentor = new Set();
+        const setPeriode = new Set();
+        const setUniv = new Set();
+
+        completed.forEach(function (item) {
+          if (item.namaMentor) setMentor.add(item.namaMentor);
+          if (item.periode) setPeriode.add(item.periode);
+          if (item.universitas) setUniv.add(item.universitas);
+        });
+
+        let htmlMentor = '<option value="">Semua Mentor</option>';
+        let htmlMentorDatalist = '';
+        Array.from(setMentor).sort().forEach(function (m) {
+          const sel = m === state.selectedMentor ? ' selected' : '';
+          htmlMentor += '<option value="' + escapeHtml(m) + '"' + sel + '>' + escapeHtml(m) + '</option>';
+          htmlMentorDatalist += '<option value="' + escapeHtml(m) + '"></option>';
+        });
+        el.filterMentor.innerHTML = htmlMentor;
+        el.mentorSuggestions.innerHTML = htmlMentorDatalist;
+
+        let htmlPeriode = '<option value="">Semua Periode</option>';
+        Array.from(setPeriode).sort().forEach(function (p) {
+          const sel = p === state.selectedPeriode ? ' selected' : '';
+          htmlPeriode += '<option value="' + escapeHtml(p) + '"' + sel + '>' + escapeHtml(p) + '</option>';
+        });
+        el.filterPeriode.innerHTML = htmlPeriode;
+
+        let htmlUniv = '<option value="">Semua Universitas</option>';
+        Array.from(setUniv).sort().forEach(function (u) {
+          const sel = u === state.selectedUniversitas ? ' selected' : '';
+          htmlUniv += '<option value="' + escapeHtml(u) + '"' + sel + '>' + escapeHtml(u) + '</option>';
+        });
+        el.filterUniversitas.innerHTML = htmlUniv;
+      }
+
+      function updateStats() {
+        const total = state.allData.length;
+        const completed = getCompletedData();
+        const done = completed.length;
+        const pending = total - done;
+
+        const mentorSet = new Set();
+        const univSet = new Set();
+        completed.forEach(function (item) {
+          if (item.namaMentor) mentorSet.add(item.namaMentor);
+          if (item.universitas) univSet.add(item.universitas);
+        });
+
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        el.statDone.textContent = done;
+        el.statMentors.textContent = mentorSet.size;
+        el.statUniv.textContent = univSet.size;
+        el.statPercent.textContent = pct + '%';
+        el.statRatio.textContent = 'dari ' + total + ' peserta';
+        el.badgeDone.textContent = done + ' data';
+        el.navPendingCount.textContent = pending;
+        el.navDoneCount.textContent = done;
+      }
+
+      function getFilteredData() {
+        const q = state.searchQuery.toLowerCase().trim();
+        const mentor = state.selectedMentor;
+        const periode = state.selectedPeriode;
+        const univ = state.selectedUniversitas;
+
+        const filtered = getCompletedData().filter(function (item) {
+          if (mentor && item.namaMentor !== mentor) return false;
+          if (periode && item.periode !== periode) return false;
+          if (univ && item.universitas !== univ) return false;
+
+          if (q) {
+            const haystack = [
+              item.noMonev,
+              item.no,
+              item.nama,
+              item.nim,
+              item.prodi,
+              item.universitas,
+              item.periode,
+              item.namaMentor,
+              item.evaluasi
+            ].join(' ').toLowerCase();
+
+            if (haystack.indexOf(q) === -1) return false;
+          }
+
+          return true;
+        });
+
+        if (state.sortBy === 'nama_asc') {
+          filtered.sort(function (a, b) { return a.nama.localeCompare(b.nama, 'id'); });
+        } else if (state.sortBy === 'mentor_asc') {
+          filtered.sort(function (a, b) { return (a.namaMentor || '').localeCompare(b.namaMentor || '', 'id'); });
+        } else if (state.sortBy === 'nomonev_asc') {
+          filtered.sort(function (a, b) { return a.noMonev.localeCompare(b.noMonev, 'id', { numeric: true }); });
+        } else if (state.sortBy === 'periode_desc') {
+          filtered.sort(function (a, b) { return b.periode.localeCompare(a.periode, 'id'); });
+        }
+
+        return filtered;
+      }
+
+      function updateFilterIndicators(shownCount, totalDoneCount) {
+        let activeFilters = 0;
+        if (state.selectedMentor) activeFilters++;
+        if (state.selectedPeriode) activeFilters++;
+        if (state.selectedUniversitas) activeFilters++;
+        if (state.sortBy !== 'default') activeFilters++;
+
+        el.filterCountBadge.textContent = activeFilters;
+        el.filterCountBadge.classList.toggle('visible', activeFilters > 0);
+
+        const hasAnyFilter = activeFilters > 0 || state.searchQuery.trim().length > 0;
+        el.btnResetFilters.classList.toggle('visible', hasAnyFilter);
+        el.btnClearSearch.classList.toggle('visible', state.searchQuery.length > 0);
+        el.resultCountText.textContent = 'Menampilkan ' + shownCount + ' dari ' + totalDoneCount + ' hasil evaluasi';
+      }
+
+      function renderErrorState(message) {
+        el.tableContainer.innerHTML =
+          '<div class="state-box">' +
+            '<div class="state-icon" style="background: var(--danger-bg); color: var(--danger);">' +
+              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' +
+            '</div>' +
+            '<div class="state-title">Tidak dapat menampilkan data</div>' +
+            '<div class="state-desc">' + escapeHtml(message) + '</div>' +
+          '</div>';
+      }
+
+      function renderTable() {
+        const completedAll = getCompletedData();
+        const rows = getFilteredData();
+        updateFilterIndicators(rows.length, completedAll.length);
+
+        if (rows.length === 0) {
+          const isEmpty = completedAll.length === 0;
+          el.tableContainer.innerHTML =
+            '<div class="state-box">' +
+              '<div class="state-icon">' +
+                '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>' +
+              '</div>' +
+              '<div class="state-title">' + (isEmpty ? 'Belum ada hasil evaluasi tersimpan' : 'Data tidak ditemukan') + '</div>' +
+              '<div class="state-desc">' +
+                (isEmpty
+                  ? 'Silakan isi evaluasi peserta terlebih dahulu pada menu Pengisian Evaluasi.'
+                  : 'Coba ubah kata kunci pencarian atau reset filter yang sedang aktif.') +
+              '</div>' +
+              (isEmpty ? '<a href="index.html" class="btn btn-primary">Mulai Pengisian Evaluasi</a>' : '') +
+            '</div>';
+          return;
+        }
+
+        let tableHtml =
+          '<div class="table-wrap">' +
+          '<table>' +
+            '<thead>' +
+              '<tr>' +
+                '<th style="text-align: center;">No</th>' +
+                '<th>NoMonev</th>' +
+                '<th>Peserta</th>' +
+                '<th>Universitas &amp; Prodi</th>' +
+                '<th>Periode</th>' +
+                '<th>Nama Mentor</th>' +
+                '<th>Hasil Evaluasi Mentor</th>' +
+                '<th style="text-align: right;">Detail</th>' +
+              '</tr>' +
+            '</thead>' +
+            '<tbody>';
+
+        let mobileHtml = '<div class="mobile-card-list">';
+
+        rows.forEach(function (item, index) {
+          const idLabel = item.noMonev || ('#' + item.no);
+          const mentorLabel = item.namaMentor || '-';
+
+          tableHtml +=
+            '<tr data-row="' + item.rowNumber + '">' +
+              '<td class="cell-no mono">' + (index + 1) + '</td>' +
+              '<td class="cell-id mono">' + escapeHtml(idLabel) + '</td>' +
+              '<td>' +
+                '<div class="cell-name">' + escapeHtml(item.nama || '-') + '</div>' +
+                '<div class="cell-nim mono">' + escapeHtml(item.nim || '-') + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="cell-instansi">' + escapeHtml(item.universitas || '-') + '</div>' +
+                '<div class="cell-prodi">' + escapeHtml(item.prodi || '-') + '</div>' +
+              '</td>' +
+              '<td class="cell-periode">' + escapeHtml(item.periode || '-') + '</td>' +
+              '<td><span class="mentor-pill" title="' + escapeHtml(mentorLabel) + '">' + escapeHtml(mentorLabel) + '</span></td>' +
+              '<td><div class="eval-text">' + escapeHtml(item.evaluasi) + '</div></td>' +
+              '<td style="text-align: right;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-row="' + item.rowNumber + '">Lihat / Ubah</button>' +
+              '</td>' +
+            '</tr>';
+
+          mobileHtml +=
+            '<article class="m-card" data-row="' + item.rowNumber + '">' +
+              '<div class="m-card-top">' +
+                '<span class="m-card-id mono">' + escapeHtml(idLabel) + '</span>' +
+                '<span class="mentor-pill">' + escapeHtml(mentorLabel) + '</span>' +
+              '</div>' +
+              '<div class="m-card-name">' + escapeHtml(item.nama || '-') + '</div>' +
+              '<div class="m-card-nim mono">' + escapeHtml(item.nim || '-') + '</div>' +
+              '<div class="m-card-meta">' +
+                '<div><strong>Kampus:</strong> ' + escapeHtml(item.universitas || '-') + (item.prodi ? ' — ' + escapeHtml(item.prodi) : '') + '</div>' +
+                '<div><strong>Periode:</strong> ' + escapeHtml(item.periode || '-') + '</div>' +
+              '</div>' +
+              '<div class="m-card-eval">' + escapeHtml(item.evaluasi) + '</div>' +
+              '<button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" data-row="' + item.rowNumber + '">Lihat Detail / Revisi</button>' +
+            '</article>';
+        });
+
+        tableHtml += '</tbody></table></div>';
+        mobileHtml += '</div>';
+
+        el.tableContainer.innerHTML = tableHtml + mobileHtml;
+      }
+
+      // =========================================================================
+      // EXPORT EXCEL (.xlsx) PROFESIONAL
+      // =========================================================================
+      function downloadExcelReport() {
+        const rows = getFilteredData();
+        if (rows.length === 0) {
+          showToast('Tidak ada data hasil evaluasi untuk diunduh.', true);
+          return;
+        }
+
+        if (typeof XLSX === 'undefined') {
+          showToast('Library Excel belum termuat. Periksa koneksi internet Anda.', true);
+          return;
+        }
+
+        const now = new Date();
+        const tglCetak = formatTanggalIndonesia(now);
+        const filterSummary = [
+          'Mentor: ' + (state.selectedMentor || 'Semua Mentor'),
+          'Periode: ' + (state.selectedPeriode || 'Semua Periode'),
+          'Universitas: ' + (state.selectedUniversitas || 'Semua Universitas')
+        ].join('  |  ');
+
+        const sheetData = [
+          ['BALAI BESAR PENGAWAS OBAT DAN MAKANAN DI YOGYAKARTA'],
+          ['LAPORAN HASIL EVALUASI MENTOR PESERTA MAGANG / PKL'],
+          ['Tanggal Cetak: ' + tglCetak + '   |   Total Data: ' + rows.length + ' Peserta'],
+          ['Filter Aktif: ' + filterSummary],
+          [],
+          ['No', 'NoMonev', 'Nama Peserta', 'NIM', 'Prodi / Jurusan', 'Asal Universitas', 'Periode Magang', 'Nama Mentor', 'Evaluasi Mentor']
+        ];
+
+        rows.forEach(function (item, idx) {
+          sheetData.push([
+            idx + 1,
+            item.noMonev || '-',
+            item.nama || '-',
+            item.nim || '-',
+            item.prodi || '-',
+            item.universitas || '-',
+            item.periode || '-',
+            item.namaMentor || '-',
+            item.evaluasi || '-'
+          ]);
+        });
+
+        const ws = XLSX.utils.aoa_to_sheet(sheetData);
+
+        // Merge sel untuk judul kop laporan
+        ws['!merges'] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: 8 } },
+          { s: { r: 2, c: 0 }, e: { r: 2, c: 8 } },
+          { s: { r: 3, c: 0 }, e: { r: 3, c: 8 } }
+        ];
+
+        // Atur lebar kolom agar rapi dan mudah dibaca untuk laporan
+        ws['!cols'] = [
+          { wch: 5 },   // No
+          { wch: 14 },  // NoMonev
+          { wch: 24 },  // Nama Peserta
+          { wch: 16 },  // NIM
+          { wch: 22 },  // Prodi / Jurusan
+          { wch: 26 },  // Asal Universitas
+          { wch: 22 },  // Periode Magang
+          { wch: 22 },  // Nama Mentor
+          { wch: 52 }   // Evaluasi Mentor
+        ];
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Hasil Evaluasi Mentor');
+
+        const dateStamp = now.toISOString().slice(0, 10);
+        XLSX.writeFile(wb, 'Laporan_Hasil_Evaluasi_Mentor_' + dateStamp + '.xlsx');
+        showToast('Laporan Excel (' + rows.length + ' peserta) berhasil diunduh.', false);
+      }
+
+      // =========================================================================
+      // EXPORT PDF (.pdf) LAYAK LAPORAN RESMI INSTANSI
+      // =========================================================================
+      function downloadPdfReport() {
+        const rows = getFilteredData();
+        if (rows.length === 0) {
+          showToast('Tidak ada data hasil evaluasi untuk diunduh.', true);
+          return;
+        }
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Library PDF belum termuat. Periksa koneksi internet Anda.', true);
+          return;
+        }
+
+        const jsPDF = window.jspdf.jsPDF;
+        const doc = new jsPDF({
+          orientation: 'landscape',
+          unit: 'mm',
+          format: 'a4'
+        });
+
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const marginX = 14;
+        const now = new Date();
+        const tglCetak = formatTanggalIndonesia(now);
+
+        // --- KOP LAPORAN ---
+        doc.setFillColor(15, 76, 92); // #0F4C5C
+        doc.rect(0, 0, pageWidth, 4, 'F');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.setTextColor(15, 23, 42);
+        doc.text('BALAI BESAR PENGAWAS OBAT DAN MAKANAN DI YOGYAKARTA', pageWidth / 2, 14, { align: 'center' });
+
+        doc.setFontSize(11);
+        doc.setTextColor(15, 76, 92);
+        doc.text('LAPORAN HASIL EVALUASI MENTOR PESERTA MAGANG / PKL', pageWidth / 2, 20, { align: 'center' });
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text('Jl. Tompeyan I, Tegalrejo, Kota Yogyakarta, Daerah Istimewa Yogyakarta', pageWidth / 2, 25, { align: 'center' });
+
+        doc.setDrawColor(15, 76, 92);
+        doc.setLineWidth(0.7);
+        doc.line(marginX, 28.5, pageWidth - marginX, 28.5);
+        doc.setLineWidth(0.2);
+        doc.line(marginX, 29.5, pageWidth - marginX, 29.5);
+
+        // --- METADATA LAPORAN ---
+        doc.setFontSize(8.5);
+        doc.setTextColor(51, 65, 85);
+        doc.text('Tanggal Cetak  : ' + tglCetak, marginX, 35);
+        doc.text('Jumlah Peserta : ' + rows.length + ' peserta terevaluasi', marginX, 39.5);
+
+        const filterRight =
+          'Mentor: ' + (state.selectedMentor || 'Semua') +
+          '  |  Periode: ' + (state.selectedPeriode || 'Semua') +
+          '  |  Universitas: ' + (state.selectedUniversitas || 'Semua');
+        doc.text(filterRight, pageWidth - marginX, 35, { align: 'right' });
+
+        // --- TABEL DATA ---
+        const tableBody = rows.map(function (item, idx) {
+          return [
+            String(idx + 1),
+            item.noMonev || '-',
+            (item.nama || '-') + (item.nim ? '\nNIM: ' + item.nim : ''),
+            (item.universitas || '-') + (item.prodi ? '\n' + item.prodi : ''),
+            item.periode || '-',
+            item.namaMentor || '-',
+            item.evaluasi || '-'
+          ];
+        });
+
+        doc.autoTable({
+          startY: 43,
+          margin: { left: marginX, right: marginX, bottom: 20 },
+          head: [['No', 'NoMonev', 'Nama & NIM Peserta', 'Universitas & Prodi', 'Periode Magang', 'Nama Mentor', 'Evaluasi Mentor']],
+          body: tableBody,
+          theme: 'grid',
+          showHead: 'everyPage',
+          styles: {
+            font: 'helvetica',
+            fontSize: 8.2,
+            cellPadding: 3,
+            textColor: [30, 41, 59],
+            lineColor: [203, 213, 225],
+            lineWidth: 0.2,
+            valign: 'top',
+            overflow: 'linebreak'
+          },
+          headStyles: {
+            fillColor: [15, 76, 92],
+            textColor: [255, 255, 255],
+            fontStyle: 'bold',
+            halign: 'left',
+            valign: 'middle',
+            fontSize: 8.3
+          },
+          alternateRowStyles: {
+            fillColor: [248, 250, 252]
+          },
+          columnStyles: {
+            0: { cellWidth: 9, halign: 'center' },
+            1: { cellWidth: 22 },
+            2: { cellWidth: 42 },
+            3: { cellWidth: 46 },
+            4: { cellWidth: 30 },
+            5: { cellWidth: 34 },
+            6: { cellWidth: 'auto' }
+          },
+          didDrawPage: function () {
+            // Footer setiap halaman
+            doc.setDrawColor(226, 232, 240);
+            doc.setLineWidth(0.3);
+            doc.line(marginX, pageHeight - 13, pageWidth - marginX, pageHeight - 13);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.5);
+            doc.setTextColor(100, 116, 139);
+            doc.text('Dokumen Sistem Monitoring & Evaluasi Magang PKL — Balai Besar POM di Yogyakarta', marginX, pageHeight - 8.5);
+          }
+        });
+
+        // --- BLOK TANDA TANGAN / PENGESAHAN ---
+        let finalY = doc.lastAutoTable.finalY + 12;
+        if (finalY + 34 > pageHeight - 15) {
+          doc.addPage();
+          finalY = 22;
+        }
+
+        const signX = pageWidth - marginX - 68;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.8);
+        doc.setTextColor(30, 41, 59);
+        doc.text('Yogyakarta, ' + tglCetak, signX, finalY);
+        doc.text('Mengetahui,', signX, finalY + 5);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Koordinator / Penanggung Jawab Magang PKL', signX, finalY + 10);
+
+        doc.setFont('helvetica', 'normal');
+        doc.text('( ............................................................ )', signX, finalY + 29);
+
+        // Penomoran halaman "Halaman X dari Y"
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.5);
+          doc.setTextColor(100, 116, 139);
+          doc.text('Halaman ' + p + ' dari ' + totalPages, pageWidth - marginX, pageHeight - 8.5, { align: 'right' });
+        }
+
+        const dateStamp = now.toISOString().slice(0, 10);
+        doc.save('Laporan_Hasil_Evaluasi_Mentor_' + dateStamp + '.pdf');
+        showToast('Laporan PDF (' + rows.length + ' peserta) berhasil diunduh.', false);
+      }
+
+      // =========================================================================
+      // DRAWER DETAIL & REVISI EVALUASI
+      // =========================================================================
+      function openDetailDrawer(rowNumber) {
+        const item = state.allData.find(function (d) {
+          return d.rowNumber === Number(rowNumber);
+        });
+        if (!item) return;
+
+        state.currentItem = item;
+        el.dNama.textContent = item.nama || '-';
+        el.dNoMonev.textContent = (item.noMonev ? 'NoMonev: ' + item.noMonev : '') + (item.no ? '  •  No. ' + item.no : '');
+        el.dNim.textContent = item.nim || '-';
+        el.dPeriode.textContent = item.periode || '-';
+        el.dProdi.textContent = item.prodi || '-';
+        el.dUniversitas.textContent = item.universitas || '-';
+
+        el.editMentorInput.value = item.namaMentor || '';
+        el.editEvalTextarea.value = item.evaluasi || '';
+        showDrawerError('');
+
+        document.body.classList.add('drawer-open');
+        el.drawerBackdrop.classList.add('open');
+        el.detailDrawer.classList.add('open');
+        el.detailDrawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDetailDrawer() {
+        if (state.isSaving) return;
+        document.body.classList.remove('drawer-open');
+        el.drawerBackdrop.classList.remove('open');
+        el.detailDrawer.classList.remove('open');
+        el.detailDrawer.setAttribute('aria-hidden', 'true');
+        state.currentItem = null;
+        showDrawerError('');
+      }
+
+      async function saveRevision() {
+        if (state.isSaving || !state.currentItem) return;
+
+        const namaMentor = el.editMentorInput.value.trim();
+        const evaluasi = el.editEvalTextarea.value.trim();
+
+        if (!namaMentor) {
+          showDrawerError('Nama Mentor tidak boleh kosong.');
+          el.editMentorInput.focus();
+          return;
+        }
+        if (!evaluasi) {
+          showDrawerError('Catatan evaluasi tidak boleh kosong.');
+          el.editEvalTextarea.focus();
+          return;
+        }
+
+        state.isSaving = true;
+        el.btnSaveRevision.disabled = true;
+        el.btnSaveRevision.textContent = 'Menyimpan...';
+        showDrawerError('');
+
+        try {
+          const res = await apiPostData({
+            action: 'simpanEvaluasi',
+            rowNumber: state.currentItem.rowNumber,
+            noMonev: state.currentItem.noMonev,
+            nim: state.currentItem.nim,
+            nama: state.currentItem.nama,
+            namaMentor: namaMentor,
+            evaluasi: evaluasi
+          });
+
+          state.isSaving = false;
+          el.btnSaveRevision.disabled = false;
+          el.btnSaveRevision.textContent = 'Simpan Perubahan';
+
+          if (!res || !res.success) {
+            showDrawerError(res ? res.message : 'Gagal menyimpan perubahan.');
+            return;
+          }
+
+          state.currentItem.namaMentor = res.namaMentor || namaMentor;
+          state.currentItem.evaluasi = res.evaluasi || evaluasi;
+          state.currentItem.rowNumber = res.rowNumber || state.currentItem.rowNumber;
+
+          if (res.updatedAt) {
+            setSyncStatus('', 'Tersimpan ' + res.updatedAt);
+          }
+
+          populateFilters();
+          updateStats();
+          renderTable();
+          closeDetailDrawer();
+          showToast('Perubahan evaluasi berhasil disimpan.', false);
+        } catch (err) {
+          state.isSaving = false;
+          el.btnSaveRevision.disabled = false;
+          el.btnSaveRevision.textContent = 'Simpan Perubahan';
+          showDrawerError(err && err.message ? err.message : 'Kesalahan jaringan saat menyimpan.');
+        }
+      }
+
+      // Event Listeners
+      el.btnOpenSidebar.addEventListener('click', function () { toggleSidebar(true); });
+      el.btnCloseSidebar.addEventListener('click', function () { toggleSidebar(false); });
+      el.sidebarBackdrop.addEventListener('click', function () { toggleSidebar(false); });
+
+      el.btnRefresh.addEventListener('click', loadData);
+      el.btnDownloadExcel.addEventListener('click', downloadExcelReport);
+      el.btnDownloadPdf.addEventListener('click', downloadPdfReport);
+
+      el.searchInput.addEventListener('input', function (e) {
+        state.searchQuery = e.target.value;
+        renderTable();
+      });
+
+      el.btnClearSearch.addEventListener('click', function () {
+        state.searchQuery = '';
+        el.searchInput.value = '';
+        el.searchInput.focus();
+        renderTable();
+      });
+
+      el.filterMentor.addEventListener('change', function (e) {
+        state.selectedMentor = e.target.value;
+        renderTable();
+      });
+
+      el.filterPeriode.addEventListener('change', function (e) {
+        state.selectedPeriode = e.target.value;
+        renderTable();
+      });
+
+      el.filterUniversitas.addEventListener('change', function (e) {
+        state.selectedUniversitas = e.target.value;
+        renderTable();
+      });
+
+      el.sortBy.addEventListener('change', function (e) {
+        state.sortBy = e.target.value;
+        renderTable();
+      });
+
+      el.btnResetFilters.addEventListener('click', function () {
+        state.searchQuery = '';
+        state.selectedMentor = '';
+        state.selectedPeriode = '';
+        state.selectedUniversitas = '';
+        state.sortBy = 'default';
+        el.searchInput.value = '';
+        el.filterMentor.value = '';
+        el.filterPeriode.value = '';
+        el.filterUniversitas.value = '';
+        el.sortBy.value = 'default';
+        renderTable();
+      });
+
+      el.btnToggleFilters.addEventListener('click', function () {
+        const isOpen = el.filterBar.classList.toggle('mobile-open');
+        el.btnToggleFilters.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      el.tableContainer.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-row]');
+        if (!target) return;
+        openDetailDrawer(target.getAttribute('data-row'));
+      });
+
+      el.btnCloseDrawer.addEventListener('click', closeDetailDrawer);
+      el.btnCancelDrawer.addEventListener('click', closeDetailDrawer);
+      el.drawerBackdrop.addEventListener('click', closeDetailDrawer);
+      el.btnSaveRevision.addEventListener('click', saveRevision);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (el.detailDrawer.classList.contains('open')) closeDetailDrawer();
+          else if (el.appSidebar.classList.contains('open')) toggleSidebar(false);
+        }
+      });
+
+      // Muat data awal
+      loadData();
+    })();
+  </script>
+</body>
+</html>
